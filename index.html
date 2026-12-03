@@ -322,6 +322,7 @@ footer .mark{font-size:1.4rem}
 .bank .copy{margin-left:.5rem;font:600 .75rem var(--body);padding:.2rem .55rem;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer}
 .btn.wa{background:#25D366;color:#0A0A08;border-color:#25D366}
 @media (max-width:480px){.bank div{grid-template-columns:1fr;gap:.1rem}}
+.inline-link{display:inline-block;margin-top:.3rem;font-weight:600;color:inherit;text-decoration:underline;text-underline-offset:3px}
 </style>
 </head>
 <body>
@@ -508,9 +509,11 @@ footer .mark{font-size:1.4rem}
   <div class="band-stripe" aria-hidden="true"></div>
   <div class="band-panel">
     <ul class="band-list">
+      <li><b data-i18n="trVt">The venue</b> <span data-i18n="trV">Liga Soccer Vazal, Paseo de las Bugambilias 221, San Mateo Xoloc, 54602 Tepotzotlán, State of Mexico.</span> <a class="inline-link" href="https://www.google.com/maps/search/?api=1&amp;query=Liga+Soccer+Vazal+Paseo+de+las+Bugambilias+221+San+Mateo+Xoloc+Tepotzotl%C3%A1n" target="_blank" rel="noopener" data-i18n="mapLink">Open in Google Maps</a></li>
+      <li><b data-i18n="trGt">Getting to the fields</b> <span data-i18n="trG">Uber is the easiest way. The fields are about an hour north of Polanco and Reforma by car, more in heavy traffic. Bringing the whole team? Message Fred on WhatsApp to book a team bus.</span> <a class="inline-link" href="https://wa.me/525534556713?text=Hi%20Fred%2C%20we%27d%20like%20to%20book%20a%20team%20bus%20for%20Copa%20Azteca%202027.%20Team%3A%20" target="_blank" rel="noopener" data-i18n="busLink">Book a team bus on WhatsApp</a></li>
       <li><b data-i18n="tr1t">Fly into MEX</b> <span data-i18n="tr1">Mexico City International (MEX) has direct flights from most major US and Canadian cities. Arrive Friday, leave Monday.</span></li>
       <li><b data-i18n="tr2t">Passports and visas</b> <span data-i18n="tr2">US and Canadian passport holders don't need a visa. Other nationalities should check early; we provide official invitation letters on request.</span></li>
-      <li><b data-i18n="tr3t">Hotel block</b> <span data-i18n="tr3">We're arranging a group rate near the fields. Registered teams get the details first.</span></li>
+      <li><b data-i18n="tr3t">Hotel block</b> <span data-i18n="tr3">We're arranging a group rate in the city. Registered teams get the details first.</span></li>
       <li><b data-i18n="tr4t">What to pack</b> <span data-i18n="tr4">Sunscreen, a light jacket for cool mornings, and something nice for the closing party.</span></li>
     </ul>
   </div>
@@ -664,7 +667,7 @@ footer .mark{font-size:1.4rem}
 <section id="faq">
   <div class="wrap faq">
     <h2 class="sec-title" data-i18n="faqTitle">Questions</h2>
-    <details><summary data-i18n="q1">Where are the games played?</summary><p data-i18n="a1">In Mexico City. We'll announce the venue soon, and registered teams hear first.</p></details>
+    <details><summary data-i18n="q1">Where are the games played?</summary><p data-i18n="a1">At Liga Soccer Vazal in Tepotzotlán, in the Mexico City metro area, about an hour north of Polanco and Reforma. Address and directions are under Getting here.</p></details>
     <details><summary data-i18n="qAgent">Can I come without a team?</summary><p data-i18n="aAgent">Yes. Register as a free agent with your position and level, and we'll build balanced teams from the free-agent list. You can also ask to play with a friend who's already registered.</p></details>
     <details><summary data-i18n="q2">Can players from different clubs form one team?</summary><p data-i18n="a2">Yes. Composite and alumni teams are welcome. One contact registers and manages the roster.</p></details>
     <details><summary data-i18n="q3">Is there insurance?</summary><p data-i18n="a3">Every player signs a waiver. Teams should carry their own liability coverage; contact us if you need help with this.</p></details>
@@ -786,11 +789,11 @@ const T = {
     doneTitle:"Registration received", doneBody:"{team} is on the list. Pay the team fee to lock in your spot.",
     payBtn:"Pay team fee", payLater:"We'll email your payment link within 48 hours.",
     previewNote:"Preview mode: registrations are not being sent yet.", emailUs:"Email this registration to us",
-    trTitle:"Getting here", tr1t:"Fly into MEX", tr1:"Mexico City International (MEX) has direct flights from most major US and Canadian cities. Arrive Friday, leave Monday.",
+    trTitle:"Getting here", trVt:"The venue", trV:"Liga Soccer Vazal, Paseo de las Bugambilias 221, San Mateo Xoloc, 54602 Tepotzotlán, State of Mexico.", mapLink:"Open in Google Maps", trGt:"Getting to the fields", trG:"Uber is the easiest way. The fields are about an hour north of Polanco and Reforma by car, more in heavy traffic. Bringing the whole team? Message Fred on WhatsApp to book a team bus.", busLink:"Book a team bus on WhatsApp", tr1t:"Fly into MEX", tr1:"Mexico City International (MEX) has direct flights from most major US and Canadian cities. Arrive Friday, leave Monday.",
     tr2t:"Passports and visas", tr2:"US and Canadian passport holders don't need a visa. Other nationalities should check early; we provide official invitation letters on request.",
-    tr3t:"Hotel block", tr3:"We're arranging a group rate near the fields. Registered teams get the details first.",
+    tr3t:"Hotel block", tr3:"We're arranging a group rate in the city. Registered teams get the details first.",
     tr4t:"What to pack", tr4:"Sunscreen, a light jacket for cool mornings, and something nice for the closing party.",
-    faqTitle:"Questions", q1:"Where are the games played?", a1:"In Mexico City. We'll announce the venue soon, and registered teams hear first.",
+    faqTitle:"Questions", q1:"Where are the games played?", a1:"At Liga Soccer Vazal in Tepotzotlán, in the Mexico City metro area, about an hour north of Polanco and Reforma. Address and directions are under Getting here.",
     q2:"Can players from different clubs form one team?", a2:"Yes. Composite and alumni teams are welcome. One contact registers and manages the roster.",
     q3:"Is there insurance?", a3:"Every player signs a waiver. Teams should carry their own liability coverage; contact us if you need help with this.",
     q4:"Is Mexico City safe for visiting teams?", a4:"The neighborhoods where teams stay and play are busy with visitors year-round. Our travel guide covers transport, money and areas to enjoy."
@@ -878,11 +881,11 @@ const T = {
     doneTitle:"Inscripción recibida", doneBody:"{team} ya está en la lista. Paga la cuota del equipo para asegurar tu lugar.",
     payBtn:"Pagar cuota del equipo", payLater:"Te enviaremos el enlace de pago en menos de 48 horas.",
     previewNote:"Modo de vista previa: las inscripciones todavía no se envían.", emailUs:"Envíanos esta inscripción por correo",
-    trTitle:"Cómo llegar", tr1t:"Vuela a MEX", tr1:"El Aeropuerto Internacional de la Ciudad de México (MEX) tiene vuelos directos desde las principales ciudades de EE. UU. y Canadá. Llega el viernes, regresa el lunes.",
+    trTitle:"Cómo llegar", trVt:"La sede", trV:"Liga Soccer Vazal, Paseo de las Bugambilias 221, San Mateo Xoloc, C.P. 54602, Tepotzotlán, Estado de México.", mapLink:"Abrir en Google Maps", trGt:"Cómo llegar a las canchas", trG:"Uber es la forma más fácil. Las canchas están a una hora al norte de Polanco y Reforma en coche, más con tráfico. ¿Vienes con todo el equipo? Escríbele a Fred por WhatsApp para contratar un autobús.", busLink:"Contratar autobús por WhatsApp", tr1t:"Vuela a MEX", tr1:"El Aeropuerto Internacional de la Ciudad de México (MEX) tiene vuelos directos desde las principales ciudades de EE. UU. y Canadá. Llega el viernes, regresa el lunes.",
     tr2t:"Pasaportes y visas", tr2:"Los pasaportes de EE. UU. y Canadá no requieren visa. Otras nacionalidades deben revisar con tiempo; enviamos cartas de invitación oficiales si las necesitas.",
-    tr3t:"Bloque de hotel", tr3:"Estamos negociando una tarifa grupal cerca de las canchas. Los equipos inscritos reciben los detalles primero.",
+    tr3t:"Bloque de hotel", tr3:"Estamos negociando una tarifa grupal en la ciudad. Los equipos inscritos reciben los detalles primero.",
     tr4t:"Qué empacar", tr4:"Bloqueador, una chamarra ligera para las mañanas frescas y algo bueno para la fiesta de clausura.",
-    faqTitle:"Preguntas", q1:"¿Dónde se juega?", a1:"En la Ciudad de México. Anunciaremos la sede pronto y los equipos inscritos se enteran primero.",
+    faqTitle:"Preguntas", q1:"¿Dónde se juega?", a1:"En Liga Soccer Vazal, en Tepotzotlán, zona metropolitana de la Ciudad de México, a una hora al norte de Polanco y Reforma. La dirección y cómo llegar están en Cómo llegar.",
     q2:"¿Pueden jugadores de distintos clubes formar un equipo?", a2:"Sí. Los equipos mixtos y de exalumnos son bienvenidos. Un contacto inscribe y administra el roster.",
     q3:"¿Hay seguro?", a3:"Cada jugador firma una responsiva. Los equipos deben contar con su propio seguro de responsabilidad; escríbenos si necesitas ayuda.",
     q4:"¿Es segura la Ciudad de México para equipos visitantes?", a4:"Las zonas donde los equipos se hospedan y juegan reciben visitantes todo el año. Nuestra guía de viaje cubre transporte, dinero y zonas para disfrutar."
