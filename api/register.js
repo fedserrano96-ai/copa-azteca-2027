@@ -1,6 +1,8 @@
 // Saves Copa Azteca registrations to Airtable.
 // Needs one environment variable in Vercel: AIRTABLE_TOKEN
 // (an Airtable personal access token with data.records:write on the Copa Azteca 2027 base).
+// Optional: US_BANK_NAME, US_BANK_ACCOUNT, US_BANK_ROUTING. When set, the bank details are
+// shown to people right after they register, so they never appear in the public page or repo.
 
 const BASE_ID = process.env.AIRTABLE_BASE_ID || "appDlwD5Sd9PLzNxH";
 const TABLE_ID = process.env.AIRTABLE_TABLE_ID || "tblP0JJFJM3B9o6f4";
@@ -44,7 +46,7 @@ export default async function handler(req, res) {
     if (!pick(d.position, POSITIONS)) errors.push("position");
   } else {
     if (!team) errors.push("team");
-    if (!(roster >= 10 && roster <= 20)) errors.push("roster");
+    if (!(roster >= 10 && roster <= 23)) errors.push("roster");
   }
   if (errors.length) return res.status(400).json({ error: "Missing or invalid fields", fields: errors });
 
@@ -93,7 +95,15 @@ export default async function handler(req, res) {
       console.error("Airtable error", r.status, await r.text());
       return res.status(502).json({ error: "Could not save registration" });
     }
-    return res.status(200).json({ ok: true });
+    const payment = {};
+    if (process.env.US_BANK_ACCOUNT && process.env.US_BANK_ROUTING) {
+      payment.usBank = {
+        name: process.env.US_BANK_NAME || "",
+        account: process.env.US_BANK_ACCOUNT,
+        routing: process.env.US_BANK_ROUTING,
+      };
+    }
+    return res.status(200).json({ ok: true, payment });
   } catch (e) {
     console.error("Airtable request failed", e);
     return res.status(502).json({ error: "Could not save registration" });

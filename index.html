@@ -11,7 +11,9 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Copa Azteca 2027 · Mexico City · Feb 13–14">
 <meta property="og:description" content="Mexico's largest lacrosse tournament of the year. Teams from the US, Canada, Colombia, Mexico and more. Register a team or sign up as a free agent.">
-<meta property="og:image" content="/poster1080.jpg">
+<meta property="og:image" content="https://copa-azteca-2027.vercel.app/poster1080.jpg">
+<meta property="og:url" content="https://copa-azteca-2027.vercel.app/">
+<meta name="twitter:image" content="https://copa-azteca-2027.vercel.app/poster1080.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -304,6 +306,22 @@ footer a{color:var(--gold-light)}
 footer .mark{font-size:1.4rem}
 .photo-credits{font-size:.78rem;color:rgba(236,233,221,.55);margin:0}
 .photo-credits a{color:inherit}
+
+/* payment instructions after registering */
+.done .due{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem .7rem;margin:1rem 0;padding:.9rem 1rem;border:1px solid rgba(207,166,78,.45);background:rgba(207,166,78,.08)}
+.done .due b{font-family:var(--cond);font-weight:800;font-size:1.9rem;color:var(--jade)}
+.done .due small{opacity:.8}
+.done .pay-head{font-family:var(--cond);font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:1.2rem;margin:1.4rem 0 .6rem}
+.pay-opt{padding:1rem 0;border-top:1px solid rgba(236,233,221,.18)}
+.pay-opt h4{margin:0 0 .4rem;font-size:1rem}
+.pay-opt p{margin:0 0 .7rem}
+.bank{margin:.4rem 0 0;display:grid;gap:.5rem}
+.bank div{display:grid;grid-template-columns:9.5rem 1fr;gap:.6rem;align-items:center}
+.bank dt{opacity:.75;font-size:.9rem}
+.bank dd{margin:0;font-family:var(--cond);font-weight:700;font-size:1.2rem;letter-spacing:.03em}
+.bank .copy{margin-left:.5rem;font:600 .75rem var(--body);padding:.2rem .55rem;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+.btn.wa{background:#25D366;color:#0A0A08;border-color:#25D366}
+@media (max-width:480px){.bank div{grid-template-columns:1fr;gap:.1rem}}
 </style>
 </head>
 <body>
@@ -377,7 +395,7 @@ footer .mark{font-size:1.4rem}
   <a class="tile" href="#weekend"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="10" width="34" height="31" rx="2"/><path d="M7 19h34M16 6v8M32 6v8"/></svg><b data-i18n="tile1">Feb 13–14</b><span data-i18n="tile1s">Long weekend</span></a>
   <a class="tile" href="#tournament"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M15 7h18v10a9 9 0 0 1-18 0zM15 11H8a7 7 0 0 0 7 7M33 11h7a7 7 0 0 1-7 7M24 26v8M16 41h16M19 34h10v7H19z"/></svg><b data-i18n="tile2">Men's open</b><span data-i18n="tile2s">Field lacrosse</span></a>
   <a class="tile" href="#weekend"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="9" width="38" height="30" rx="1"/><path d="M24 9v30"/><circle cx="24" cy="24" r="5"/><path d="M5 18h6v12H5M43 18h-6v12h6"/></svg><b data-i18n="tile3">5+ games</b><span data-i18n="tile3s">Two 20-min halves</span></a>
-  <a class="tile" href="#fees"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="26" r="15"/><path d="M24 18v8l6 4M19 5h10M24 5v6"/></svg><b data-i18n="tile4">Dec 1</b><span data-i18n="tile4s">Early-bird deadline</span></a>
+  <a class="tile" href="#fees"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="26" r="15"/><path d="M24 18v8l6 4M19 5h10M24 5v6"/></svg><b data-i18n="tile4">Dec 31</b><span data-i18n="tile4s">10% early-bird ends</span></a>
   <a class="tile" href="#city"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 43s13-12.4 13-23a13 13 0 0 0-26 0c0 10.6 13 23 13 23z"/><circle cx="24" cy="20" r="5"/></svg><b data-i18n="tile5">CDMX</b><span data-i18n="tile5s">Stay for the city</span></a>
 </div>
 
@@ -398,7 +416,7 @@ footer .mark{font-size:1.4rem}
   <div class="band-photo"><img src="/kos-shot.jpg" alt="Player in purple firing a shot at the goal" loading="lazy"><h2 data-i18n="tourTitle">The tournament</h2></div>
   <div class="band-stripe" aria-hidden="true"></div>
   <div class="band-panel">
-    <p data-i18n="tourBody">Mexico's largest lacrosse tournament of the year, with teams from the US, Canada, Colombia, Mexico and more. Every team plays at least five games of two 20-minute halves, with rosters of up to 20 players. Pool play Saturday, playoffs and the championship Sunday.</p>
+    <p data-i18n="tourBody">Mexico's largest lacrosse tournament of the year, with teams from the US, Canada, Colombia, Mexico and more. Every team plays at least five games of two 20-minute halves, with rosters of up to 23 players. Pool play Saturday, playoffs and the championship Sunday.</p>
     <a class="btn" href="#register" data-i18n="ctaHero">Register your team</a>
   </div>
 </div>
@@ -406,7 +424,7 @@ footer .mark{font-size:1.4rem}
 <section id="weekend">
   <div class="wrap">
     <h2 class="sec-title" data-i18n="wkTitle">The weekend</h2>
-    <p class="center-lead" data-i18n="wkLead">Every team plays at least five games, each two 20-minute halves. Rosters of up to 20 players. Final schedule published February 5.</p>
+    <p class="center-lead" data-i18n="wkLead">Every team plays at least five games, each two 20-minute halves. Rosters of up to 23 players. Final schedule published February 5.</p>
     <ol class="days">
       <li><span class="d" data-i18n="d1">Fri 12</span><p data-i18n="d1p">Arrivals, check-in and welcome night.</p></li>
       <li class="game"><span class="d" data-i18n="d2">Sat 13</span><p data-i18n="d2p">Pool play. Night out in the city.</p></li>
@@ -539,13 +557,13 @@ footer .mark{font-size:1.4rem}
 <section id="fees">
   <div class="wrap fees-wrap">
     <h2 class="sec-title" data-i18n="feeTitle">Fees and deadlines</h2>
-    <p class="center-lead" data-i18n="feeLead">Fees are in US dollars. Teams hold their spot with a deposit; free agents pay a single player fee.</p>
+    <p class="center-lead" data-i18n="feeLead">Fees are in US dollars. Register and pay by December 31 to save 10%. Your spot is confirmed once payment arrives.</p>
     <table class="fees">
-      <tr><th data-i18n="fEarly">Early-bird team fee</th><td><span data-fee="earlyFee"></span><small data-i18n="fEarlyNote">Register and pay deposit by December 1, 2026</small></td></tr>
-      <tr><th data-i18n="fReg">Regular team fee</th><td><span data-fee="regularFee"></span><small data-i18n="fRegNote">Registration closes January 15, 2027</small></td></tr>
-      <tr><th data-i18n="fDep">Deposit to hold your spot</th><td><span data-fee="deposit"></span><small data-i18n="fDepNote">Non-refundable, credited to your team fee</small></td></tr>
-      <tr><th data-i18n="fAgent">Free agent player fee</th><td><span data-fee="freeAgentFee"></span><small data-i18n="fAgentNote">Per player. We place you on a team.</small></td></tr>
-      <tr><th data-i18n="fBal">Balance due</th><td><span data-i18n="fBalVal">January 15, 2027</span><small data-i18n="fBalNote">Final rosters and waivers due February 1</small></td></tr>
+      <tr><th data-i18n="fEarly">Team fee, early-bird</th><td><span data-fee="earlyFee"></span><small data-i18n="fEarlyNote">Register and pay by December 31, 2026 (10% off)</small></td></tr>
+      <tr><th data-i18n="fReg">Team fee, regular</th><td><span data-fee="regularFee"></span><small data-i18n="fRegNote">From January 1, 2027. Rosters of up to 23 players.</small></td></tr>
+      <tr><th data-i18n="fAgent">Free agent, early-bird</th><td><span data-fee="freeAgentEarly"></span><small data-i18n="fAgentNote">Per player, through December 31. We place you on a team.</small></td></tr>
+      <tr><th data-i18n="fAgentReg">Free agent, regular</th><td><span data-fee="freeAgentFee"></span><small data-i18n="fAgentRegNote">Per player, from January 1, 2027</small></td></tr>
+      <tr><th data-i18n="fBal">Last day to register and pay</th><td><span data-i18n="fBalVal">January 15, 2027</span><small data-i18n="fBalNote">Final rosters and waivers due February 1</small></td></tr>
     </table>
     <p class="incl" data-i18n="incl">Included: at least five games, certified officials, athletic trainer on site, water, awards and the closing party. Hotel and transfer packages are optional.</p>
   </div>
@@ -558,7 +576,7 @@ footer .mark{font-size:1.4rem}
       <p class="lead" data-i18n="regLead">Register a full team, or sign up on your own as a free agent and we'll place you on a team. Spots are limited by field time and confirmed in the order payments arrive.</p>
       <ol class="steps">
         <li data-i18n="s1">Fill in this form. It takes about two minutes.</li>
-        <li data-i18n="s2">Pay the team deposit or the free-agent fee to lock your spot.</li>
+        <li data-i18n="s2">Pay the team fee or the free-agent fee to lock your spot. We show you how to pay right after you register.</li>
         <li data-i18n="s3">We send your welcome pack: hotel options, travel guide and roster forms. Free agents get their team assignment before February 1.</li>
       </ol>
     </div>
@@ -591,9 +609,9 @@ footer .mark{font-size:1.4rem}
         <div class="row">
           <label><span data-i18n="phone">Phone or WhatsApp</span> <span class="opt" data-i18n="optional">(optional)</span>
             <input name="phone" type="tel" autocomplete="tel"></label>
-          <label id="l-roster" data-only="team"><span data-i18n="roster">Roster size (up to 20)</span>
-            <input name="roster" type="number" min="10" max="20" inputmode="numeric">
-            <span class="err" data-i18n="errRoster">Enter a number between 10 and 20.</span></label>
+          <label id="l-roster" data-only="team"><span data-i18n="roster">Roster size (up to 23)</span>
+            <input name="roster" type="number" min="10" max="23" inputmode="numeric">
+            <span class="err" data-i18n="errRoster">Enter a number between 10 and 23.</span></label>
           <label id="l-position" data-only="agent"><span data-i18n="position">Position</span>
             <select name="position">
               <option value="" data-i18n="pick">Choose one</option>
@@ -633,7 +651,7 @@ footer .mark{font-size:1.4rem}
         <label><span data-i18n="notes">Anything we should know?</span> <span class="opt" data-i18n="optional">(optional)</span>
           <textarea name="notes"></textarea></label>
         <label class="check" id="l-terms"><input type="checkbox" name="terms">
-          <span><span data-only="team" data-i18n="terms">I understand the deposit is non-refundable and our spot is confirmed once it's paid.</span><span data-only="agent" data-i18n="termsAgent">I understand the player fee is non-refundable and the organizers will place me on a team.</span>
+          <span><span data-only="team" data-i18n="terms">I understand the team fee is non-refundable and our spot is confirmed once it's paid.</span><span data-only="agent" data-i18n="termsAgent">I understand the player fee is non-refundable and the organizers will place me on a team.</span>
           <span class="err" data-i18n="errTerms">Check this box to register.</span></span></label>
         <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
         <button class="btn jade" type="button" id="submit"><span data-only="team" data-i18n="submit">Register team</span><span data-only="agent" data-i18n="submitAgent">Sign up as a free agent</span></button>
@@ -646,7 +664,7 @@ footer .mark{font-size:1.4rem}
 <section id="faq">
   <div class="wrap faq">
     <h2 class="sec-title" data-i18n="faqTitle">Questions</h2>
-    <details><summary data-i18n="q1">Where are the games played?</summary><p data-i18n="a1">In Mexico City. The venue will be announced before the early-bird deadline, and registered teams hear first.</p></details>
+    <details><summary data-i18n="q1">Where are the games played?</summary><p data-i18n="a1">In Mexico City. We'll announce the venue soon, and registered teams hear first.</p></details>
     <details><summary data-i18n="qAgent">Can I come without a team?</summary><p data-i18n="aAgent">Yes. Register as a free agent with your position and level, and we'll build balanced teams from the free-agent list. You can also ask to play with a friend who's already registered.</p></details>
     <details><summary data-i18n="q2">Can players from different clubs form one team?</summary><p data-i18n="a2">Yes. Composite and alumni teams are welcome. One contact registers and manages the roster.</p></details>
     <details><summary data-i18n="q3">Is there insurance?</summary><p data-i18n="a3">Every player signs a waiver. Teams should carry their own liability coverage; contact us if you need help with this.</p></details>
@@ -669,20 +687,32 @@ footer .mark{font-size:1.4rem}
 <script>
 /* ===== Edit these before going live ===== */
 const CONFIG = {
-  earlyFee: "",        // e.g. "$1,200 USD"
-  regularFee: "",      // e.g. "$1,400 USD"
-  deposit: "",         // e.g. "$400 USD"
-  freeAgentFee: "",    // e.g. "$150 USD" per player
-  paymentLink: "",     // Stripe or PayPal payment link for the team deposit
-  paymentLinkFreeAgent: "", // Payment link for the free-agent player fee
+  earlyFee: "$1,800 USD",       // team, 10% off, through Dec 31, 2026
+  regularFee: "$2,000 USD",     // team, from Jan 1, 2027
+  freeAgentEarly: "$90 USD",    // per player, through Dec 31, 2026
+  freeAgentFee: "$100 USD",     // per player, from Jan 1, 2027
+  earlyBirdEnds: "2027-01-01T06:00:00Z", // midnight Dec 31 in Mexico City
+  paymentLink: "",              // optional card payment link (Stripe/PayPal) for teams
+  paymentLinkFreeAgent: "",     // optional card payment link for free agents
   formEndpoint: "/api/register", // Serverless function that saves to Airtable
-  contactEmail: "",    // Organizer email
-  instagram: ""        // Instagram handle without @
+  contactEmail: "",             // Organizer email
+  instagram: "",                // Instagram handle without @
+  whatsappMX: { name: "Alejandro Fonseca", number: "527717486096" },
+  whatsappMain: { name: "Federico Serrano", number: "525534556713" }
 };
 /* ======================================== */
 
 const T = {
   en:{
+    amountDue:"Amount due", earlyTag:"early-bird price, pay by Dec 31", regularTag:"regular price",
+    payHow:"How to pay", payRef:"Put {ref} as the payment reference so we can match it to your registration.",
+    payUS:"Paying from the US: bank transfer (ACH)", payUSPending:"Paying from the US: bank transfer. Message us on WhatsApp and we'll send the bank details.",
+    benef:"Beneficiary", acct:"Account no.", routing:"Routing no.",
+    payMX:"Paying from Mexico", payMXBody:"Message Alejandro Fonseca on WhatsApp for payment details in pesos.",
+    payCA:"Paying from Canada or anywhere else", payCABody:"Message Federico Serrano on WhatsApp and he'll send you the payment details.",
+    waBtn:"WhatsApp {name}", afterPay:"After you pay, send the receipt on WhatsApp. We confirm your spot within 48 hours.",
+    waMsg:"Hi! I just registered for Copa Azteca 2027: {ref}. How do I pay?", copy:"Copy", copied:"Copied",
+    contactWa:"WhatsApp", 
     navStay:"Stay", navGallery:"Photos", menuOpen:"Open menu", menuClose:"Close menu",
     stayTitle:"Where to stay", stayLead:"Two good bases for a team weekend: a hotel in Polanco or on Reforma, or apartments in Condesa and Roma, close to the nightlife.",
     hotelTitle:"Hotels", hotelLead:"Safe, walkable and central, with front desks that handle team groups, late arrivals and airport taxis. Good picks that won't blow the budget:",
@@ -706,16 +736,16 @@ const T = {
     termsAgent:"I understand the player fee is non-refundable and the organizers will place me on a team.", submitAgent:"Sign up as a free agent",
     doneAgentBody:"{name}, you're on the free-agent list. Pay your player fee to lock your spot. We'll place you on a team and introduce you to your captain before February 1.",
     payAgentBtn:"Pay player fee", heroAgent:"No team? Sign up as a free agent",
-    fAgent:"Free agent player fee", fAgentNote:"Per player. We place you on a team.",
+    fAgent:"Free agent, early-bird", fAgentNote:"Per player, through December 31. We place you on a team.",
     qAgent:"Can I come without a team?", aAgent:"Yes. Register as a free agent with your position and level, and we'll build balanced teams from the free-agent list. You can also ask to play with a friend who's already registered.",
     kicker:"Mexico's largest lacrosse tournament", navTournament:"Tournament", navCity:"Mexico City", navFees:"Fees", navFaq:"FAQ", navRegister:"Register",
-    tile1:"Feb 13–14", tile1s:"Long weekend", tile2:"Men's open", tile2s:"Field lacrosse", tile3:"5+ games", tile3s:"Two 20-min halves", tile4:"Dec 1", tile4s:"Early-bird deadline", tile5:"CDMX", tile5s:"Stay for the city",
-    planTitle:"The game plan", tourTitle:"The tournament", tourBody:"Mexico's largest lacrosse tournament of the year, with teams from the US, Canada, Colombia, Mexico and more. Every team plays at least five games of two 20-minute halves, with rosters of up to 20 players. Pool play Saturday, playoffs and the championship Sunday.",
+    tile1:"Feb 13–14", tile1s:"Long weekend", tile2:"Men's open", tile2s:"Field lacrosse", tile3:"5+ games", tile3s:"Two 20-min halves", tile4:"Dec 31", tile4s:"10% early-bird ends", tile5:"CDMX", tile5s:"Stay for the city",
+    planTitle:"The game plan", tourTitle:"The tournament", tourBody:"Mexico's largest lacrosse tournament of the year, with teams from the US, Canada, Colombia, Mexico and more. Every team plays at least five games of two 20-minute halves, with rosters of up to 23 players. Pool play Saturday, playoffs and the championship Sunday.",
     cityCta:"See the night out", capChap:"Chapultepec",
     when:"February 13–14, 2027 · Mexico City",
     sub:"Teams from the US, Canada, Colombia, Mexico and more, over the Presidents Day and Family Day long weekend. Two days of men's field lacrosse, then fly home on the Monday holiday.",
     ctaHero:"Register your team", soundOn:"Sound on", soundOff:"Sound off",
-    factGames:"games per team", factTemp:"typical February afternoon", factDivVal:"Men's open", factDiv:"division", factDeadlineVal:"Dec 1", factDeadline:"early-bird deadline",
+    factGames:"games per team", factTemp:"typical February afternoon", factDivVal:"Men's open", factDiv:"division", factDeadlineVal:"Dec 31", factDeadline:"early-bird deadline",
     whyTitle:"Trade the snow for the field",
     whyLead:"February is offseason or preseason for most of North America. Spend it playing in the sun, in one of the world's great food cities.",
     why1t:"Workdays missed", why1:"Games run Saturday and Sunday. Monday is a holiday in the US and most of Canada, so it's your travel day.",
@@ -735,37 +765,46 @@ const T = {
     dc2t:"Xochimilco", dc2:"Rent a trajinera for the team and float the canals with music and drinks.",
     dc3t:"Chapultepec and the Centro", dc3:"A castle in the park, Bellas Artes and the Zócalo, all in one afternoon.",
     cityCredits:"City photos from Wikimedia Commons, resized:",
-    wkTitle:"The weekend", wkLead:"Every team plays at least five games, each two 20-minute halves. Rosters of up to 20 players. Final schedule published February 5.",
+    wkTitle:"The weekend", wkLead:"Every team plays at least five games, each two 20-minute halves. Rosters of up to 23 players. Final schedule published February 5.",
     d1:"Fri 12", d1p:"Arrivals, check-in and welcome night.", d2:"Sat 13", d2p:"Pool play. Night out in the city.",
     d3:"Sun 14", d3p:"Playoffs, championship game and closing party.", d4:"Mon 15", d4p:"Presidents Day and Family Day. Fly home.",
-    feeTitle:"Fees and deadlines", feeLead:"Fees are in US dollars. Teams hold their spot with a deposit; free agents pay a single player fee.",
-    fEarly:"Early-bird team fee", fEarlyNote:"Register and pay deposit by December 1, 2026", fReg:"Regular team fee", fRegNote:"Registration closes January 15, 2027",
-    fDep:"Deposit to hold your spot", fDepNote:"Non-refundable, credited to your team fee", fBal:"Balance due", fBalVal:"January 15, 2027", fBalNote:"Final rosters and waivers due February 1",
+    feeTitle:"Fees and deadlines", feeLead:"Fees are in US dollars. Register and pay by December 31 to save 10%. Your spot is confirmed once payment arrives.",
+    fEarly:"Team fee, early-bird", fEarlyNote:"Register and pay by December 31, 2026 (10% off)", fReg:"Team fee, regular", fRegNote:"From January 1, 2027. Rosters of up to 23 players.",
+    fAgentReg:"Free agent, regular", fAgentRegNote:"Per player, from January 1, 2027", fBal:"Last day to register and pay", fBalVal:"January 15, 2027", fBalNote:"Final rosters and waivers due February 1",
     feeTBA:"Announced soon",
     incl:"Included: at least five games, certified officials, athletic trainer on site, water, awards and the closing party. Hotel and transfer packages are optional.",
     regTitle:"Register your team", regLead:"Register a full team, or sign up on your own as a free agent and we'll place you on a team. Spots are limited by field time and confirmed in the order payments arrive.",
-    s1:"Fill in this form. It takes about two minutes.", s2:"Pay the team deposit or the free-agent fee to lock your spot.", s3:"We send your welcome pack: hotel options, travel guide and roster forms. Free agents get their team assignment before February 1.",
+    s1:"Fill in this form. It takes about two minutes.", s2:"Pay the team fee or the free-agent fee to lock your spot. We show you how to pay right after you register.", s3:"We send your welcome pack: hotel options, travel guide and roster forms. Free agents get their team assignment before February 1.",
     team:"Team name", city:"City", country:"Country", contact:"Contact name", email:"Email", phone:"Phone or WhatsApp", optional:"(optional)",
-    roster:"Roster size (up to 20)", level:"Team level", lvlComp:"Competitive", lvlInt:"Intermediate", lvlRec:"Recreational",
+    roster:"Roster size (up to 23)", level:"Team level", lvlComp:"Competitive", lvlInt:"Intermediate", lvlRec:"Recreational",
     hotel:"Interested in the hotel package?", yes:"Yes", maybe:"Maybe", no:"No, we'll book our own",
     heard:"How did you hear about us?", notes:"Anything we should know?",
-    terms:"I understand the deposit is non-refundable and our spot is confirmed once it's paid.",
-    errReq:"Enter this to continue.", errEmail:"Enter an email like name@example.com.", errRoster:"Enter a number between 10 and 20.", errTerms:"Check this box to register.",
+    terms:"I understand the team fee is non-refundable and our spot is confirmed once it's paid.",
+    errReq:"Enter this to continue.", errEmail:"Enter an email like name@example.com.", errRoster:"Enter a number between 10 and 23.", errTerms:"Check this box to register.",
     submit:"Register team", sending:"Sending…", fixErrors:"Check the highlighted fields.",
     sendFail:"Your registration didn't go through. Check your connection and try again.",
-    doneTitle:"Registration received", doneBody:"{team} is on the list. Pay your deposit to lock in your spot.",
-    payBtn:"Pay deposit", payLater:"We'll email your payment link within 48 hours.",
+    doneTitle:"Registration received", doneBody:"{team} is on the list. Pay the team fee to lock in your spot.",
+    payBtn:"Pay team fee", payLater:"We'll email your payment link within 48 hours.",
     previewNote:"Preview mode: registrations are not being sent yet.", emailUs:"Email this registration to us",
     trTitle:"Getting here", tr1t:"Fly into MEX", tr1:"Mexico City International (MEX) has direct flights from most major US and Canadian cities. Arrive Friday, leave Monday.",
     tr2t:"Passports and visas", tr2:"US and Canadian passport holders don't need a visa. Other nationalities should check early; we provide official invitation letters on request.",
     tr3t:"Hotel block", tr3:"We're arranging a group rate near the fields. Registered teams get the details first.",
     tr4t:"What to pack", tr4:"Sunscreen, a light jacket for cool mornings, and something nice for the closing party.",
-    faqTitle:"Questions", q1:"Where are the games played?", a1:"In Mexico City. The venue will be announced before the early-bird deadline, and registered teams hear first.",
+    faqTitle:"Questions", q1:"Where are the games played?", a1:"In Mexico City. We'll announce the venue soon, and registered teams hear first.",
     q2:"Can players from different clubs form one team?", a2:"Yes. Composite and alumni teams are welcome. One contact registers and manages the roster.",
     q3:"Is there insurance?", a3:"Every player signs a waiver. Teams should carry their own liability coverage; contact us if you need help with this.",
     q4:"Is Mexico City safe for visiting teams?", a4:"The neighborhoods where teams stay and play are busy with visitors year-round. Our travel guide covers transport, money and areas to enjoy."
   },
   es:{
+    amountDue:"Monto a pagar", earlyTag:"precio de preventa, paga a más tardar el 31 dic", regularTag:"precio regular",
+    payHow:"Cómo pagar", payRef:"Pon {ref} como referencia del pago para identificarlo con tu inscripción.",
+    payUS:"Si pagas desde Estados Unidos: transferencia bancaria (ACH)", payUSPending:"Si pagas desde Estados Unidos: transferencia bancaria. Escríbenos por WhatsApp y te mandamos los datos.",
+    benef:"Beneficiario", acct:"No. de cuenta", routing:"Routing no.",
+    payMX:"Si pagas desde México", payMXBody:"Escríbele a Alejandro Fonseca por WhatsApp para los datos de pago en pesos.",
+    payCA:"Si pagas desde Canadá u otro país", payCABody:"Escríbele a Federico Serrano por WhatsApp y te manda los datos de pago.",
+    waBtn:"WhatsApp a {name}", afterPay:"Cuando pagues, manda el comprobante por WhatsApp. Confirmamos tu lugar en menos de 48 horas.",
+    waMsg:"¡Hola! Me acabo de inscribir a la Copa Azteca 2027: {ref}. ¿Cómo pago?", copy:"Copiar", copied:"Copiado",
+    contactWa:"WhatsApp", 
     navStay:"Hospedaje", navGallery:"Fotos", menuOpen:"Abrir menú", menuClose:"Cerrar menú",
     stayTitle:"Dónde hospedarse", stayLead:"Dos buenas bases para un fin de semana en equipo: un hotel en Polanco o sobre Reforma, o departamentos en la Condesa y la Roma, cerca de la vida nocturna.",
     hotelTitle:"Hoteles", hotelLead:"Zonas seguras, caminables y céntricas, con recepciones acostumbradas a grupos, llegadas tarde y taxis al aeropuerto. Buenas opciones sin gastar de más:",
@@ -789,16 +828,16 @@ const T = {
     termsAgent:"Entiendo que la cuota de jugador no es reembolsable y que los organizadores me asignarán a un equipo.", submitAgent:"Inscribirme como agente libre",
     doneAgentBody:"{name}, ya estás en la lista de agentes libres. Paga tu cuota de jugador para asegurar tu lugar. Te asignaremos a un equipo y te presentaremos a tu capitán antes del 1 de febrero.",
     payAgentBtn:"Pagar cuota de jugador", heroAgent:"¿Sin equipo? Inscríbete como agente libre",
-    fAgent:"Cuota de agente libre", fAgentNote:"Por jugador. Te asignamos a un equipo.",
+    fAgent:"Agente libre, preventa", fAgentNote:"Por jugador, hasta el 31 de diciembre. Te asignamos a un equipo.",
     qAgent:"¿Puedo ir sin equipo?", aAgent:"Sí. Inscríbete como agente libre con tu posición y nivel, y armamos equipos balanceados con la lista de agentes libres. También puedes pedir jugar con un amigo que ya esté inscrito.",
     kicker:"El torneo de lacrosse más grande de México", navTournament:"Torneo", navCity:"CDMX", navFees:"Cuotas", navFaq:"Preguntas", navRegister:"Inscríbete",
-    tile1:"13–14 feb", tile1s:"Fin de semana largo", tile2:"Varonil abierta", tile2s:"Lacrosse de campo", tile3:"5+ partidos", tile3s:"Dos tiempos de 20 min", tile4:"1 dic", tile4s:"Fecha de preventa", tile5:"CDMX", tile5s:"Quédate por la ciudad",
-    planTitle:"El plan de juego", tourTitle:"El torneo", tourBody:"El torneo de lacrosse más grande de México del año, con equipos de Estados Unidos, Canadá, Colombia, México y más. Cada equipo juega al menos cinco partidos de dos tiempos de 20 minutos, con rosters de hasta 20 jugadores. Fase de grupos el sábado, eliminatorias y final el domingo.",
+    tile1:"13–14 feb", tile1s:"Fin de semana largo", tile2:"Varonil abierta", tile2s:"Lacrosse de campo", tile3:"5+ partidos", tile3s:"Dos tiempos de 20 min", tile4:"31 dic", tile4s:"Fin de preventa (10% menos)", tile5:"CDMX", tile5s:"Quédate por la ciudad",
+    planTitle:"El plan de juego", tourTitle:"El torneo", tourBody:"El torneo de lacrosse más grande de México del año, con equipos de Estados Unidos, Canadá, Colombia, México y más. Cada equipo juega al menos cinco partidos de dos tiempos de 20 minutos, con rosters de hasta 23 jugadores. Fase de grupos el sábado, eliminatorias y final el domingo.",
     cityCta:"Ver la noche", capChap:"Chapultepec",
     when:"13 y 14 de febrero de 2027 · Ciudad de México",
     sub:"Equipos de Estados Unidos, Canadá, Colombia, México y más, en el fin de semana largo de Presidents Day y Family Day. Dos días de lacrosse de campo varonil y regreso a casa el lunes festivo.",
     ctaHero:"Inscribe a tu equipo", soundOn:"Activar sonido", soundOff:"Silenciar",
-    factGames:"partidos por equipo", factTemp:"tarde típica de febrero", factDivVal:"Varonil abierta", factDiv:"división", factDeadlineVal:"1 dic", factDeadline:"fecha de preventa",
+    factGames:"partidos por equipo", factTemp:"tarde típica de febrero", factDivVal:"Varonil abierta", factDiv:"división", factDeadlineVal:"31 dic", factDeadline:"fecha de preventa",
     whyTitle:"Cambia la nieve por la cancha",
     whyLead:"Febrero es pretemporada o temporada baja en casi toda Norteamérica. Pásalo jugando bajo el sol, en una de las grandes ciudades gastronómicas del mundo.",
     why1t:"Días de trabajo perdidos", why1:"Se juega sábado y domingo. El lunes es festivo en Estados Unidos y casi todo Canadá, así que es tu día de viaje.",
@@ -818,32 +857,32 @@ const T = {
     dc2t:"Xochimilco", dc2:"Renta una trajinera para el equipo y recorre los canales con música y bebidas.",
     dc3t:"Chapultepec y el Centro", dc3:"Un castillo en el bosque, Bellas Artes y el Zócalo en una sola tarde.",
     cityCredits:"Fotos de la ciudad de Wikimedia Commons, redimensionadas:",
-    wkTitle:"El fin de semana", wkLead:"Cada equipo juega al menos cinco partidos de dos tiempos de 20 minutos. Rosters de hasta 20 jugadores. El calendario final se publica el 5 de febrero.",
+    wkTitle:"El fin de semana", wkLead:"Cada equipo juega al menos cinco partidos de dos tiempos de 20 minutos. Rosters de hasta 23 jugadores. El calendario final se publica el 5 de febrero.",
     d1:"Vie 12", d1p:"Llegadas, registro y noche de bienvenida.", d2:"Sáb 13", d2p:"Fase de grupos. Noche de fiesta en la ciudad.",
     d3:"Dom 14", d3p:"Eliminatorias, final y fiesta de clausura.", d4:"Lun 15", d4p:"Presidents Day y Family Day. Regreso a casa.",
-    feeTitle:"Cuotas y fechas límite", feeLead:"Las cuotas son en dólares estadounidenses. Los equipos apartan su lugar con un depósito; los agentes libres pagan una sola cuota de jugador.",
-    fEarly:"Cuota de preventa", fEarlyNote:"Inscríbete y paga el depósito antes del 1 de diciembre de 2026", fReg:"Cuota regular", fRegNote:"Las inscripciones cierran el 15 de enero de 2027",
-    fDep:"Depósito para apartar tu lugar", fDepNote:"No reembolsable, se abona a tu cuota", fBal:"Pago del saldo", fBalVal:"15 de enero de 2027", fBalNote:"Rosters finales y responsivas antes del 1 de febrero",
+    feeTitle:"Cuotas y fechas límite", feeLead:"Las cuotas son en dólares estadounidenses. Inscríbete y paga antes del 31 de diciembre para ahorrar 10%. Tu lugar se confirma al recibir el pago.",
+    fEarly:"Equipo, preventa", fEarlyNote:"Inscríbete y paga a más tardar el 31 de diciembre de 2026 (10% menos)", fReg:"Equipo, cuota regular", fRegNote:"A partir del 1 de enero de 2027. Rosters de hasta 23 jugadores.",
+    fAgentReg:"Agente libre, cuota regular", fAgentRegNote:"Por jugador, a partir del 1 de enero de 2027", fBal:"Último día para inscribirse y pagar", fBalVal:"15 de enero de 2027", fBalNote:"Rosters finales y responsivas antes del 1 de febrero",
     feeTBA:"Próximamente",
     incl:"Incluye: al menos cinco partidos, árbitros certificados, fisioterapeuta en sede, agua, premiación y fiesta de clausura. Los paquetes de hotel y traslados son opcionales.",
     regTitle:"Inscribe a tu equipo", regLead:"Inscribe a un equipo completo, o inscríbete por tu cuenta como agente libre y te asignamos a un equipo. Los lugares están limitados por el tiempo de cancha y se confirman en el orden en que llegan los pagos.",
-    s1:"Llena este formulario. Toma unos dos minutos.", s2:"Paga el depósito del equipo o la cuota de agente libre para asegurar tu lugar.", s3:"Te enviamos el kit de bienvenida: opciones de hotel, guía de viaje y formatos de roster. Los agentes libres reciben su equipo antes del 1 de febrero.",
+    s1:"Llena este formulario. Toma unos dos minutos.", s2:"Paga la cuota del equipo o la de agente libre para asegurar tu lugar. Te mostramos cómo pagar justo después de inscribirte.", s3:"Te enviamos el kit de bienvenida: opciones de hotel, guía de viaje y formatos de roster. Los agentes libres reciben su equipo antes del 1 de febrero.",
     team:"Nombre del equipo", city:"Ciudad", country:"País", contact:"Nombre de contacto", email:"Correo", phone:"Teléfono o WhatsApp", optional:"(opcional)",
-    roster:"Tamaño del roster (hasta 20)", level:"Nivel del equipo", lvlComp:"Competitivo", lvlInt:"Intermedio", lvlRec:"Recreativo",
+    roster:"Tamaño del roster (hasta 23)", level:"Nivel del equipo", lvlComp:"Competitivo", lvlInt:"Intermedio", lvlRec:"Recreativo",
     hotel:"¿Les interesa el paquete de hotel?", yes:"Sí", maybe:"Tal vez", no:"No, reservamos por nuestra cuenta",
     heard:"¿Cómo te enteraste?", notes:"¿Algo que debamos saber?",
-    terms:"Entiendo que el depósito no es reembolsable y que nuestro lugar se confirma al pagarlo.",
-    errReq:"Completa este campo para continuar.", errEmail:"Escribe un correo como nombre@ejemplo.com.", errRoster:"Escribe un número entre 10 y 20.", errTerms:"Marca esta casilla para inscribirte.",
+    terms:"Entiendo que la cuota del equipo no es reembolsable y que nuestro lugar se confirma al pagarla.",
+    errReq:"Completa este campo para continuar.", errEmail:"Escribe un correo como nombre@ejemplo.com.", errRoster:"Escribe un número entre 10 y 23.", errTerms:"Marca esta casilla para inscribirte.",
     submit:"Inscribir equipo", sending:"Enviando…", fixErrors:"Revisa los campos marcados.",
     sendFail:"Tu inscripción no se envió. Revisa tu conexión e inténtalo de nuevo.",
-    doneTitle:"Inscripción recibida", doneBody:"{team} ya está en la lista. Paga tu depósito para asegurar tu lugar.",
-    payBtn:"Pagar depósito", payLater:"Te enviaremos el enlace de pago en menos de 48 horas.",
+    doneTitle:"Inscripción recibida", doneBody:"{team} ya está en la lista. Paga la cuota del equipo para asegurar tu lugar.",
+    payBtn:"Pagar cuota del equipo", payLater:"Te enviaremos el enlace de pago en menos de 48 horas.",
     previewNote:"Modo de vista previa: las inscripciones todavía no se envían.", emailUs:"Envíanos esta inscripción por correo",
     trTitle:"Cómo llegar", tr1t:"Vuela a MEX", tr1:"El Aeropuerto Internacional de la Ciudad de México (MEX) tiene vuelos directos desde las principales ciudades de EE. UU. y Canadá. Llega el viernes, regresa el lunes.",
     tr2t:"Pasaportes y visas", tr2:"Los pasaportes de EE. UU. y Canadá no requieren visa. Otras nacionalidades deben revisar con tiempo; enviamos cartas de invitación oficiales si las necesitas.",
     tr3t:"Bloque de hotel", tr3:"Estamos negociando una tarifa grupal cerca de las canchas. Los equipos inscritos reciben los detalles primero.",
     tr4t:"Qué empacar", tr4:"Bloqueador, una chamarra ligera para las mañanas frescas y algo bueno para la fiesta de clausura.",
-    faqTitle:"Preguntas", q1:"¿Dónde se juega?", a1:"En la Ciudad de México. La sede se anuncia antes de la fecha de preventa y los equipos inscritos se enteran primero.",
+    faqTitle:"Preguntas", q1:"¿Dónde se juega?", a1:"En la Ciudad de México. Anunciaremos la sede pronto y los equipos inscritos se enteran primero.",
     q2:"¿Pueden jugadores de distintos clubes formar un equipo?", a2:"Sí. Los equipos mixtos y de exalumnos son bienvenidos. Un contacto inscribe y administra el roster.",
     q3:"¿Hay seguro?", a3:"Cada jugador firma una responsiva. Los equipos deben contar con su propio seguro de responsabilidad; escríbenos si necesitas ayuda.",
     q4:"¿Es segura la Ciudad de México para equipos visitantes?", a4:"Las zonas donde los equipos se hospedan y juegan reciben visitantes todo el año. Nuestra guía de viaje cubre transporte, dinero y zonas para disfrutar."
@@ -895,6 +934,7 @@ if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").m
   const parts = [];
   if (CONFIG.contactEmail) parts.push(`<a href="mailto:${CONFIG.contactEmail}">${CONFIG.contactEmail}</a>`);
   if (CONFIG.instagram) parts.push(`<a href="https://instagram.com/${CONFIG.instagram}" target="_blank" rel="noopener">@${CONFIG.instagram}</a>`);
+  if (CONFIG.whatsappMain) parts.push(`<a href="https://wa.me/${CONFIG.whatsappMain.number}" target="_blank" rel="noopener">WhatsApp +52 55 3455 6713</a>`);
   line.innerHTML = parts.join("&nbsp;&nbsp;&nbsp;");
 })();
 
@@ -926,7 +966,7 @@ function validate(){
   const req = mode === "team" ? ["team","city","country","contact"] : ["city","country","contact"];
   req.forEach(n => { const bad = !field(n).value.trim(); mark("l-"+n, bad); if (bad) ok = false; });
   const em = field("email").value.trim(); const badEm = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em); mark("l-email", badEm); if (badEm) ok = false;
-  if (mode === "team") { const r = Number(field("roster").value); const badR = !(r >= 10 && r <= 20); mark("l-roster", badR); if (badR) ok = false; }
+  if (mode === "team") { const r = Number(field("roster").value); const badR = !(r >= 10 && r <= 23); mark("l-roster", badR); if (badR) ok = false; }
   else { const badP = !field("position").value; mark("l-position", badP); if (badP) ok = false; }
   const badT = !field("terms").checked; mark("l-terms", badT); if (badT) ok = false;
   return ok;
@@ -943,25 +983,42 @@ function collect(){
   return d;
 }
 function esc(s){ const div = document.createElement("div"); div.textContent = s; return div.innerHTML; }
+let payInfo = null;
+function waLink(c, ref){ return `https://wa.me/${c.number}?text=${encodeURIComponent(t("waMsg").replace("{ref}", ref))}`; }
 function renderDone(d){
   const panel = document.getElementById("panel");
   const agent = d.registrationType === "free agent";
   const body = agent ? t("doneAgentBody").replace("{name}", d.contact) : t("doneBody").replace("{team}", d.team);
+  const early = Date.now() < Date.parse(CONFIG.earlyBirdEnds);
+  const amount = agent ? (early ? CONFIG.freeAgentEarly : CONFIG.freeAgentFee) : (early ? CONFIG.earlyFee : CONFIG.regularFee);
+  const ref = "Copa Azteca 2027 - " + (agent ? d.contact : d.team);
+  const country = (d.country || "").toLowerCase();
+  const isMX = /m[eé]xico|^mx$|cdmx/.test(country);
+  const isUS = /united states|^usa?$|^u\.s\.?a?\.?$|estados unidos|^eeuu$|^ee\.? ?uu\.?$|america/.test(country);
   const link = agent ? CONFIG.paymentLinkFreeAgent : CONFIG.paymentLink;
+
+  const bank = payInfo && payInfo.usBank;
+  const usCard = bank
+    ? `<div class="pay-opt"><h4>${esc(t("payUS"))}</h4><dl class="bank">
+        <div><dt>${esc(t("benef"))}</dt><dd>${esc(bank.name)}</dd></div>
+        <div><dt>${esc(t("acct"))}</dt><dd><span>${esc(bank.account)}</span> <button type="button" class="copy" data-copy="${esc(bank.account)}">${esc(t("copy"))}</button></dd></div>
+        <div><dt>${esc(t("routing"))}</dt><dd><span>${esc(bank.routing)}</span> <button type="button" class="copy" data-copy="${esc(bank.routing)}">${esc(t("copy"))}</button></dd></div>
+      </dl></div>`
+    : `<div class="pay-opt"><h4>${esc(t("payUSPending"))}</h4><a class="btn wa" href="${waLink(CONFIG.whatsappMain, ref)}" target="_blank" rel="noopener">${esc(t("waBtn").replace("{name}", CONFIG.whatsappMain.name))}</a></div>`;
+  const mxCard = `<div class="pay-opt"><h4>${esc(t("payMX"))}</h4><p>${esc(t("payMXBody"))}</p><a class="btn wa" href="${waLink(CONFIG.whatsappMX, ref)}" target="_blank" rel="noopener">${esc(t("waBtn").replace("{name}", CONFIG.whatsappMX.name))}</a></div>`;
+  const caCard = `<div class="pay-opt"><h4>${esc(t("payCA"))}</h4><p>${esc(t("payCABody"))}</p><a class="btn wa" href="${waLink(CONFIG.whatsappMain, ref)}" target="_blank" rel="noopener">${esc(t("waBtn").replace("{name}", CONFIG.whatsappMain.name))}</a></div>`;
+  const cards = isMX ? [mxCard, usCard, caCard] : isUS ? [usCard, mxCard, caCard] : [caCard, usCard, mxCard];
+
   let html = `<div class="done"><h3>${esc(t("doneTitle"))}</h3><p>${esc(body)}</p>`;
-  html += link
-    ? `<a class="btn" href="${link}" target="_blank" rel="noopener">${esc(t(agent ? "payAgentBtn" : "payBtn"))}</a>`
-    : `<p class="note">${esc(t("payLater"))}</p>`;
-  if (!CONFIG.formEndpoint) {
-    html += `<p class="note">${esc(t("previewNote"))}</p>`;
-    if (CONFIG.contactEmail) {
-      const txt = Object.entries(d).map(([k,v]) => `${k}: ${v}`).join("\n");
-      const subj = "Copa Azteca 2027: " + (agent ? "Free agent " + d.contact : d.team);
-      html += `<p><a href="mailto:${CONFIG.contactEmail}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(txt)}">${esc(t("emailUs"))}</a></p>`;
-    }
-  }
-  html += `</div>`;
+  html += `<p class="due"><span>${esc(t("amountDue"))}</span> <b>${esc(amount)}</b> <small>${esc(t(early ? "earlyTag" : "regularTag"))}</small></p>`;
+  if (link) html += `<a class="btn" href="${link}" target="_blank" rel="noopener">${esc(t(agent ? "payAgentBtn" : "payBtn"))}</a>`;
+  html += `<h4 class="pay-head">${esc(t("payHow"))}</h4>${cards.join("")}`;
+  html += `<p class="note">${esc(t("payRef").replace("{ref}", "“" + ref + "”"))}</p><p class="note">${esc(t("afterPay"))}</p></div>`;
   panel.innerHTML = html;
+  panel.querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click", () => {
+    const v = b.dataset.copy;
+    (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).then(() => { b.textContent = t("copied"); setTimeout(() => { b.textContent = t("copy"); }, 1500); }).catch(() => {});
+  }));
 }
 btn.addEventListener("click", async () => {
   msg.textContent = "";
@@ -972,6 +1029,7 @@ btn.addEventListener("click", async () => {
     try {
       const r = await fetch(CONFIG.formEndpoint, { method:"POST", headers:{ "Content-Type":"application/json", "Accept":"application/json" }, body: JSON.stringify(d) });
       if (!r.ok) throw new Error("bad status");
+      try { const j = await r.json(); payInfo = j && j.payment ? j.payment : null; } catch (e) { payInfo = null; }
     } catch (e) {
       btn.disabled = false; btn.innerHTML = btnHTML; applyLang(); msg.textContent = t("sendFail"); return;
     }
