@@ -8,9 +8,9 @@ const BASE_ID = process.env.AIRTABLE_BASE_ID || "appDlwD5Sd9PLzNxH";
 const TABLE_ID = process.env.AIRTABLE_TABLE_ID || "tblP0JJFJM3B9o6f4";
 
 const POSITIONS = ["attack", "midfield", "defense", "faceoff", "goalie"];
-const LEVELS = ["competitive", "intermediate", "recreational"];
 const EXPERIENCE = ["college", "club", "highschool", "new"];
 const HOTEL = ["yes", "maybe", "no"];
+const DIVISIONS = { men: "Men's", women: "Women's" };
 
 const clean = (v, max = 300) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 const pick = (v, list) => (list.includes(v) ? v : undefined);
@@ -34,7 +34,7 @@ export default async function handler(req, res) {
   const email = clean(d.email, 200);
   const contact = clean(d.contact, 120);
   const team = clean(d.team, 120);
-  const roster = Number(d.roster);
+  const division = DIVISIONS[d.division];
   const errors = [];
 
   if (!contact) errors.push("contact");
@@ -42,11 +42,11 @@ export default async function handler(req, res) {
   if (!clean(d.city)) errors.push("city");
   if (!clean(d.country)) errors.push("country");
   if (d.terms !== true) errors.push("terms");
+  if (!division) errors.push("division");
   if (isAgent) {
     if (!pick(d.position, POSITIONS)) errors.push("position");
   } else {
     if (!team) errors.push("team");
-    if (!(roster >= 10 && roster <= 23)) errors.push("roster");
   }
   if (errors.length) return res.status(400).json({ error: "Missing or invalid fields", fields: errors });
 
@@ -59,6 +59,7 @@ export default async function handler(req, res) {
     "Registrant": isAgent ? contact : team,
     "Type": isAgent ? "Free agent" : "Full team",
     "Payment status": "Pending",
+    "Division": division,
     "Contact name": contact,
     "Email": email,
     "Phone": clean(d.phone, 40) || undefined,
@@ -77,8 +78,6 @@ export default async function handler(req, res) {
     fields["Play with"] = clean(d.playWith, 200) || undefined;
   } else {
     fields["Team name"] = team;
-    fields["Roster size"] = roster;
-    fields["Team level"] = pick(d.level, LEVELS);
   }
   Object.keys(fields).forEach((k) => fields[k] === undefined && delete fields[k]);
 
