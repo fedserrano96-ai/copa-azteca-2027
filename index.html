@@ -631,7 +631,10 @@ footer .mark{font-size:1.4rem}
             <span class="err" data-i18n="errPos">Choose your position.</span></label>
         </div>
         <div class="row">
-                    <label data-only="agent"><span data-i18n="experience">Highest level played</span>
+          <label id="l-roster" data-only="team"><span data-i18n="roster">Number of players (up to 23)</span>
+            <input name="roster" type="number" min="10" max="23" inputmode="numeric">
+            <span class="err" data-i18n="errRoster">Enter a number between 10 and 23.</span></label>
+          <label data-only="agent"><span data-i18n="experience">Highest level played</span>
             <select name="experience">
               <option value="college" data-i18n="expCol">College or higher</option>
               <option value="club" data-i18n="expClub">Club or adult league</option>
@@ -777,7 +780,7 @@ const T = {
     regTitle:"Register your team", regLead:"Register a full team, or sign up on your own as a free agent and we'll place you on a team. Spots are limited by field time and confirmed in the order payments arrive.",
     s1:"Fill in this form. It takes about two minutes.", s2:"Pay the team fee or the free-agent fee to lock your spot. We show you how to pay right after you register.", s3:"We send your welcome pack: hotel options, travel guide and roster forms. Free agents get their team assignment before February 1.",
     team:"Team name", city:"City", country:"Country", contact:"Contact name", email:"Email", phone:"Phone or WhatsApp", optional:"(optional)",
-    roster:"Roster size (up to 23)", level:"Team level", lvlComp:"Competitive", lvlInt:"Intermediate", lvlRec:"Recreational",
+    roster:"Number of players (up to 23)", level:"Team level", lvlComp:"Competitive", lvlInt:"Intermediate", lvlRec:"Recreational",
     hotel:"Interested in the hotel package?", yes:"Yes", maybe:"Maybe", no:"No, we'll book our own",
     heard:"How did you hear about us?", notes:"Anything we should know?",
     terms:"I understand the team fee is non-refundable and our spot is confirmed once it's paid.",
@@ -869,7 +872,7 @@ const T = {
     regTitle:"Inscribe a tu equipo", regLead:"Inscribe a un equipo completo, o inscríbete por tu cuenta como agente libre y te asignamos a un equipo. Los lugares están limitados por el tiempo de cancha y se confirman en el orden en que llegan los pagos.",
     s1:"Llena este formulario. Toma unos dos minutos.", s2:"Paga la cuota del equipo o la de agente libre para asegurar tu lugar. Te mostramos cómo pagar justo después de inscribirte.", s3:"Te enviamos el kit de bienvenida: opciones de hotel, guía de viaje y formatos de roster. Los agentes libres reciben su equipo antes del 1 de febrero.",
     team:"Nombre del equipo", city:"Ciudad", country:"País", contact:"Nombre de contacto", email:"Correo", phone:"Teléfono o WhatsApp", optional:"(opcional)",
-    roster:"Tamaño del roster (hasta 23)", level:"Nivel del equipo", lvlComp:"Competitivo", lvlInt:"Intermedio", lvlRec:"Recreativo",
+    roster:"Número de jugadores (hasta 23)", level:"Nivel del equipo", lvlComp:"Competitivo", lvlInt:"Intermedio", lvlRec:"Recreativo",
     hotel:"¿Les interesa el paquete de hotel?", yes:"Sí", maybe:"Tal vez", no:"No, reservamos por nuestra cuenta",
     heard:"¿Cómo te enteraste?", notes:"¿Algo que debamos saber?",
     terms:"Entiendo que la cuota del equipo no es reembolsable y que nuestro lugar se confirma al pagarla.",
@@ -968,6 +971,7 @@ function validate(){
   req.forEach(n => { const bad = !field(n).value.trim(); mark("l-"+n, bad); if (bad) ok = false; });
   const em = field("email").value.trim(); const badEm = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em); mark("l-email", badEm); if (badEm) ok = false;
   const badD = !field("division").value; mark("l-division", badD); if (badD) ok = false;
+  if (mode === "team") { const r = Number(field("roster").value); const badR = !(Number.isInteger(r) && r >= 10 && r <= 23); mark("l-roster", badR); if (badR) ok = false; }
   if (mode !== "team") { const badP = !field("position").value; mark("l-position", badP); if (badP) ok = false; }
   const badT = !field("terms").checked; mark("l-terms", badT); if (badT) ok = false;
   return ok;

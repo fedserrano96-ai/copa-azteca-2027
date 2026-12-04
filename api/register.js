@@ -47,6 +47,8 @@ export default async function handler(req, res) {
     if (!pick(d.position, POSITIONS)) errors.push("position");
   } else {
     if (!team) errors.push("team");
+    const r = Number(d.roster);
+    if (!(Number.isInteger(r) && r >= 10 && r <= 23)) errors.push("roster");
   }
   if (errors.length) return res.status(400).json({ error: "Missing or invalid fields", fields: errors });
 
@@ -78,6 +80,7 @@ export default async function handler(req, res) {
     fields["Play with"] = clean(d.playWith, 200) || undefined;
   } else {
     fields["Team name"] = team;
+    fields["Roster size"] = Number(d.roster);
   }
   Object.keys(fields).forEach((k) => fields[k] === undefined && delete fields[k]);
 

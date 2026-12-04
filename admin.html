@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Registrations · Copa Azteca 2027</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --obsidian:#0A0A08; --gold:#CFA64E; --gold-light:#E4C47E; --jade:#02713E; --bone:#ECE9DD;
+  --bg:#F4F2EA; --surface:#FFFFFF; --ink:#141410; --muted:#5E5A50; --line:#DDD8C8; --accent:#02713E; --agent:#A9791F;
+  --cond:"Barlow Condensed","Arial Narrow",sans-serif; --body:"Barlow","Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root{--bg:#0F0F0C;--surface:#1A1A14;--ink:#EEEBDD;--muted:#ACA796;--line:#302E24;--accent:#2FA46B;--agent:#E4C47E}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:1rem;line-height:1.5;-webkit-font-smoothing:antialiased}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{width:min(1240px,100% - 2rem);margin-inline:auto}
+header{background:var(--obsidian);border-bottom:3px solid var(--gold);color:var(--bone)}
+header .wrap{display:flex;align-items:center;gap:1rem;min-height:60px;flex-wrap:wrap}
+.mark{font-family:var(--cond);font-weight:800;letter-spacing:.08em;color:var(--gold);text-decoration:none;font-size:1.2rem}
+header h1{font-family:var(--cond);font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:1.05rem;margin:0;color:var(--bone)}
+header .right{margin-left:auto;display:flex;gap:.6rem;align-items:center;font-size:.85rem;color:rgba(236,233,221,.7)}
+button,.btn{font-family:var(--cond);font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:1rem;border:none;border-radius:2px;cursor:pointer;padding:.5rem 1rem;background:var(--gold);color:var(--obsidian)}
+button.ghost{background:transparent;color:var(--bone);box-shadow:inset 0 0 0 1.5px rgba(236,233,221,.5)}
+main{padding:1.6rem 0 3rem}
+h2{font-family:var(--cond);font-weight:800;font-style:italic;text-transform:uppercase;font-size:1.7rem;line-height:1;margin:0}
+
+/* login */
+.login{max-width:380px;margin:12vh auto;background:var(--surface);padding:2rem;border-top:5px solid var(--gold);box-shadow:0 10px 30px rgba(0,0,0,.15)}
+.login h2{margin-bottom:.4rem}
+.login p{color:var(--muted);margin:0 0 1.2rem}
+.login input{width:100%;font:inherit;padding:.7rem .8rem;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:2px;margin-bottom:1rem}
+.login button{width:100%}
+.login .err{color:#B3261E;font-weight:500;min-height:1.5em;margin:.6rem 0 0}
+
+/* filters */
+.bar{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between;margin-bottom:1.2rem}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:2px;overflow:hidden;background:var(--surface)}
+.seg button{background:transparent;color:var(--ink);font-size:.95rem;padding:.45rem .9rem;border-radius:0}
+.seg button[aria-pressed="true"]{background:var(--obsidian);color:var(--gold)}
+.chk{display:inline-flex;gap:.4rem;align-items:center;font-size:.9rem;color:var(--muted)}
+
+/* KPI tiles */
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:.8rem;margin-bottom:1.2rem}
+@media (max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:var(--surface);padding:1rem 1.1rem;border-bottom:4px solid var(--line)}
+.kpi.team{border-bottom-color:var(--accent)} .kpi.agent{border-bottom-color:var(--agent)} .kpi.total{border-bottom-color:var(--gold)}
+.kpi b{display:block;font-family:var(--cond);font-weight:800;font-size:2.6rem;line-height:1}
+.kpi span{font-size:.88rem;color:var(--muted)}
+.kpi small{display:block;font-size:.8rem;color:var(--muted);margin-top:.2rem}
+
+/* player split bar */
+.split{background:var(--surface);padding:1rem 1.1rem 1.1rem;margin-bottom:1.6rem}
+.split-head{display:flex;justify-content:space-between;font-size:.9rem;color:var(--muted);margin-bottom:.5rem}
+.track{display:flex;height:22px;gap:2px;background:var(--line)}
+.track div{height:100%}
+.track .t{background:var(--accent)} .track .a{background:var(--agent)}
+.legend{display:flex;gap:1.2rem;margin-top:.5rem;font-size:.88rem;flex-wrap:wrap}
+.legend i{display:inline-block;width:.8rem;height:.8rem;margin-right:.35rem;vertical-align:-1px}
+
+/* sections */
+.sec{margin-bottom:2rem}
+.sec-head{display:flex;align-items:baseline;gap:.8rem;margin-bottom:.7rem;flex-wrap:wrap}
+.sec-head .count{color:var(--muted);font-size:.95rem}
+.sec.team h2{color:var(--accent)} .sec.agent h2{color:var(--agent)}
+.pos{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 .8rem}
+.pos span{background:var(--surface);border:1px solid var(--line);padding:.2rem .6rem;font-size:.88rem}
+.pos b{font-family:var(--cond);font-size:1.05rem;margin-left:.25rem}
+.tbl{overflow-x:auto;background:var(--surface)}
+table{width:100%;border-collapse:collapse;font-size:.93rem}
+th,td{text-align:left;padding:.65rem .8rem;border-bottom:1px solid var(--line);vertical-align:top;white-space:nowrap}
+td.wrap-ok{white-space:normal;min-width:180px;max-width:280px}
+th{font-family:var(--cond);font-weight:700;text-transform:uppercase;letter-spacing:.05em;font-size:.85rem;color:var(--muted);position:sticky;top:0;background:var(--surface)}
+td.num{font-family:var(--cond);font-weight:800;font-size:1.15rem;text-align:right}
+th.num{text-align:right}
+td .sub{display:block;color:var(--muted);font-size:.85rem}
+td a{color:var(--accent)}
+tr.cancelled td{opacity:.45;text-decoration:line-through}
+.tag{display:inline-block;padding:.08rem .5rem;font-size:.8rem;font-weight:600;border-radius:2px;background:var(--bg);border:1px solid var(--line)}
+.tag.paid{background:color-mix(in srgb,var(--accent) 16%,var(--surface));border-color:var(--accent)}
+.tag.deposit{background:color-mix(in srgb,var(--gold) 22%,var(--surface));border-color:var(--gold)}
+.tag.cancel{border-color:#B3261E;color:#B3261E}
+.tbd{color:var(--muted);font-size:.85rem;font-family:var(--body);font-weight:500}
+.empty{padding:1.4rem;color:var(--muted);text-align:center}
+.note{font-size:.85rem;color:var(--muted)}
+.alert{background:var(--surface);border-left:4px solid #B3261E;padding:1rem 1.2rem;margin-bottom:1rem}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="mark" href="/">COPA AZTECA</a>
+    <h1>Registrations</h1>
+    <div class="right" id="headRight" hidden>
+      <span id="updated"></span>
+      <button class="ghost" id="refresh" type="button">Refresh</button>
+      <button class="ghost" id="logout" type="button">Log out</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <form class="login" id="login" hidden>
+    <h2>Organizers only</h2>
+    <p>Enter the admin password to see who has registered.</p>
+    <label for="pw" class="note">Password</label>
+    <input id="pw" type="password" autocomplete="current-password" required>
+    <button type="submit">See registrations</button>
+    <p class="err" id="loginErr" role="alert"></p>
+  </form>
+
+  <div id="dash" hidden>
+    <div id="alert"></div>
+    <div class="bar">
+      <div class="seg" role="group" aria-label="Division">
+        <button type="button" data-div="all" aria-pressed="true">All</button>
+        <button type="button" data-div="Men's" aria-pressed="false">Men's</button>
+        <button type="button" data-div="Women's" aria-pressed="false">Women's</button>
+      </div>
+      <label class="chk"><input type="checkbox" id="showCancelled"> Show cancelled</label>
+    </div>
+
+    <div class="kpis" id="kpis"></div>
+    <div class="split" id="split"></div>
+
+    <section class="sec team">
+      <div class="sec-head"><h2>Teams</h2><span class="count" id="teamCount"></span></div>
+      <div class="tbl"><table>
+        <thead><tr><th>Team</th><th>Division</th><th>From</th><th class="num">Players</th><th>Contact</th><th>Payment</th><th>Hotel</th><th>Registered</th></tr></thead>
+        <tbody id="teamRows"></tbody>
+      </table></div>
+    </section>
+
+    <section class="sec agent">
+      <div class="sec-head"><h2>Free agents</h2><span class="count" id="agentCount"></span></div>
+      <div class="pos" id="posBreakdown"></div>
+      <div class="tbl"><table>
+        <thead><tr><th>Name</th><th>Division</th><th>Position</th><th>Level</th><th>From</th><th>Wants to play with</th><th>Contact</th><th>Payment</th><th>Registered</th></tr></thead>
+        <tbody id="agentRows"></tbody>
+      </table></div>
+    </section>
+    <p class="note">Teams count as the number of players they entered (up to 23); a team without a number yet counts as 0 until you fill in "Roster size" in Airtable. Cancelled registrations are left out of the totals.</p>
+  </div>
+</main>
+
+<script>
+const KEY = "ca-admin-pw";
+let pw = ""; try { pw = sessionStorage.getItem(KEY) || ""; } catch(e) {}
+let data = [], division = "all";
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmtDate = iso => iso ? new Date(iso).toLocaleDateString("en-US", { month:"short", day:"numeric", timeZone:"America/Mexico_City" }) : "";
+const cap = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : "";
+const LEVEL = { college:"College+", club:"Club / adult", highschool:"High school", new:"Still learning" };
+const POS = { attack:"Attack", midfield:"Midfield", defense:"Defense / LSM", faceoff:"Faceoff", goalie:"Goalie" };
+
+function showLogin(msg){ $("dash").hidden = true; $("headRight").hidden = true; $("login").hidden = false; $("loginErr").textContent = msg || ""; $("pw").focus(); }
+
+async function load(){
+  $("updated").textContent = "Loading…";
+  let r;
+  try { r = await fetch("/api/registrations", { headers: { Authorization: "Bearer " + pw } }); }
+  catch(e) { $("updated").textContent = ""; return showLogin("Couldn't reach the site. Check your connection."); }
+  const j = await r.json().catch(() => ({}));
+  if (r.status === 401) { try { sessionStorage.removeItem(KEY); } catch(e) {} return showLogin(pw ? "That password isn't right." : ""); }
+  if (!r.ok) {
+    const msg = j.error === "airtable_no_read"
+      ? "The site can save registrations but isn't allowed to read them yet. Add the data.records:read scope to the Airtable token used in Vercel."
+      : j.error === "not_configured" ? "The admin password or Airtable token isn't set in Vercel yet." : "Airtable didn't answer. Try Refresh in a minute.";
+    $("login").hidden = true; $("dash").hidden = false; $("headRight").hidden = false;
+    $("alert").innerHTML = `<div class="alert">${esc(msg)}</div>`; $("updated").textContent = ""; return;
+  }
+  data = j.records || [];
+  $("alert").innerHTML = "";
+  $("login").hidden = true; $("dash").hidden = false; $("headRight").hidden = false;
+  $("updated").textContent = "Updated " + new Date(j.fetchedAt).toLocaleTimeString("en-US", { hour:"numeric", minute:"2-digit" });
+  render();
+}
+
+function payTag(s){
+  s = s || "Pending";
+  const cls = s === "Paid in full" ? "paid" : s === "Deposit paid" ? "deposit" : s === "Cancelled" ? "cancel" : "";
+  return `<span class="tag ${cls}">${esc(s)}</span>`;
+}
+function contactCell(r){
+  return `${esc(r["Contact name"])}<span class="sub">${r.Email ? `<a href="mailto:${esc(r.Email)}">${esc(r.Email)}</a>` : ""}${r.Phone ? " · " + esc(r.Phone) : ""}</span>`;
+}
+
+function render(){
+  const showC = $("showCancelled").checked;
+  const inDiv = data.filter(r => division === "all" || r.Division === division);
+  const active = inDiv.filter(r => r["Payment status"] !== "Cancelled");
+  const listed = showC ? inDiv : active;
+
+  const teams = active.filter(r => r.Type === "Full team");
+  const agents = active.filter(r => r.Type === "Free agent");
+  const teamPlayers = teams.reduce((n, r) => n + (Number(r["Roster size"]) || 0), 0);
+  const noCount = teams.filter(r => !r["Roster size"]).length;
+  const total = teamPlayers + agents.length;
+  const paidTeams = teams.filter(r => /paid/i.test(r["Payment status"] || "")).length;
+  const paidAgents = agents.filter(r => /paid/i.test(r["Payment status"] || "")).length;
+
+  $("kpis").innerHTML = `
+    <div class="kpi team"><b>${teams.length}</b><span>Teams</span><small>${paidTeams} paid or deposit</small></div>
+    <div class="kpi team"><b>${teamPlayers}</b><span>Players on teams</span><small>${noCount ? noCount + " team" + (noCount > 1 ? "s" : "") + " without a count" : "All teams have a count"}</small></div>
+    <div class="kpi agent"><b>${agents.length}</b><span>Free agents</span><small>${paidAgents} paid</small></div>
+    <div class="kpi total"><b>${total}</b><span>Total players</span><small>Teams + free agents</small></div>
+    <div class="kpi"><b>${Math.floor(agents.length / 23) || 0}</b><span>Teams free agents could fill</span><small>${agents.length % 23} left over at 23 per team</small></div>`;
+
+  const tp = total ? (teamPlayers / total * 100) : 0;
+  $("split").innerHTML = total ? `
+    <div class="split-head"><span>Where the players come from</span><span>${total} players</span></div>
+    <div class="track" role="img" aria-label="${teamPlayers} players on teams, ${agents.length} free agents">
+      ${teamPlayers ? `<div class="t" style="width:${tp}%"></div>` : ""}${agents.length ? `<div class="a" style="width:${100 - tp}%"></div>` : ""}
+    </div>
+    <div class="legend"><span><i style="background:var(--accent)"></i>On teams: ${teamPlayers} (${Math.round(tp)}%)</span><span><i style="background:var(--agent)"></i>Free agents: ${agents.length} (${Math.round(100 - tp)}%)</span></div>`
+    : `<div class="split-head"><span>No players registered yet${division === "all" ? "" : " in this division"}.</span></div>`;
+
+  const tRows = listed.filter(r => r.Type === "Full team");
+  $("teamCount").textContent = `${teams.length} team${teams.length === 1 ? "" : "s"} · ${teamPlayers} players`;
+  $("teamRows").innerHTML = tRows.length ? tRows.map(r => `
+    <tr class="${r["Payment status"] === "Cancelled" ? "cancelled" : ""}">
+      <td><b>${esc(r["Team name"] || r.Registrant)}</b>${r.Notes ? `<span class="sub" title="${esc(r.Notes)}">Has notes</span>` : ""}</td>
+      <td>${esc(r.Division || "")}</td>
+      <td>${esc(r.City)}<span class="sub">${esc(r.Country)}</span></td>
+      <td class="num">${r["Roster size"] ? esc(r["Roster size"]) : '<span class="tbd">TBD</span>'}</td>
+      <td>${contactCell(r)}</td>
+      <td>${payTag(r["Payment status"])}</td>
+      <td>${esc(cap(r["Hotel interest"] || ""))}</td>
+      <td>${fmtDate(r["Submitted at"])}</td>
+    </tr>`).join("") : `<tr><td colspan="8" class="empty">No teams yet.</td></tr>`;
+
+  const counts = {};
+  agents.forEach(r => { const p = r.Position || "unknown"; counts[p] = (counts[p] || 0) + 1; });
+  $("posBreakdown").innerHTML = Object.keys(POS).filter(p => counts[p]).map(p => `<span>${POS[p]}<b>${counts[p]}</b></span>`).join("");
+
+  const aRows = listed.filter(r => r.Type === "Free agent");
+  $("agentCount").textContent = `${agents.length} player${agents.length === 1 ? "" : "s"}`;
+  $("agentRows").innerHTML = aRows.length ? aRows.map(r => `
+    <tr class="${r["Payment status"] === "Cancelled" ? "cancelled" : ""}">
+      <td><b>${esc(r["Contact name"] || r.Registrant)}</b></td>
+      <td>${esc(r.Division || "")}</td>
+      <td>${esc(POS[r.Position] || cap(r.Position || ""))}</td>
+      <td>${esc(LEVEL[r.Experience] || "")}</td>
+      <td>${esc(r.City)}<span class="sub">${esc(r.Country)}</span></td>
+      <td class="wrap-ok">${esc(r["Play with"] || "")}</td>
+      <td><span class="sub" style="margin:0">${r.Email ? `<a href="mailto:${esc(r.Email)}">${esc(r.Email)}</a>` : ""}${r.Phone ? "<br>" + esc(r.Phone) : ""}</span></td>
+      <td>${payTag(r["Payment status"])}</td>
+      <td>${fmtDate(r["Submitted at"])}</td>
+    </tr>`).join("") : `<tr><td colspan="9" class="empty">No free agents yet.</td></tr>`;
+}
+
+$("login").addEventListener("submit", e => {
+  e.preventDefault(); pw = $("pw").value; try { sessionStorage.setItem(KEY, pw); } catch(err) {} load();
+});
+$("refresh").addEventListener("click", load);
+$("logout").addEventListener("click", () => { pw = ""; data = []; try { sessionStorage.removeItem(KEY); } catch(e) {} $("pw").value = ""; showLogin(""); });
+$("showCancelled").addEventListener("change", render);
+document.querySelectorAll("[data-div]").forEach(b => b.addEventListener("click", () => {
+  division = b.dataset.div;
+  document.querySelectorAll("[data-div]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  render();
+}));
+
+if (pw) load(); else showLogin("");
+</script>
+</body>
+</html>

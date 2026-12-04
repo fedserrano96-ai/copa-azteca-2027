@@ -8,6 +8,9 @@ registration to the Airtable base **Copa Azteca 2027 → Registrations**.
   Instagram are in the `CONFIG` block near the top of the `<script>` section.
 - `assets/` — hero video, poster and photos.
 - `api/register.js` — receives the form and writes to Airtable.
+- `admin.html` + `api/registrations.js` — password-protected organizers page at `/admin`
+  showing teams (with player counts) and free agents. Needs `ADMIN_PASSWORD` in Vercel and
+  `data.records:read` on the Airtable token.
 - `vercel.json`, `package.json` — Vercel settings.
 
 ## One required setting
