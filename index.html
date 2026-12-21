@@ -560,10 +560,12 @@ footer .mark{font-size:1.4rem}
 <section id="fees">
   <div class="wrap fees-wrap">
     <h2 class="sec-title" data-i18n="feeTitle">Fees and deadlines</h2>
-    <p class="center-lead" data-i18n="feeLead">Fees are in Mexican pesos. Register and pay by January 15. Your spot is confirmed once payment arrives.</p>
+    <p class="center-lead" data-i18n="feeLead">Teams and players from Mexico pay in pesos. The US, Canada and other countries pay in US dollars. Register and pay by January 15. Your spot is confirmed once payment arrives.</p>
     <table class="fees">
-      <tr><th data-i18n="fReg">Team fee</th><td><span data-fee="teamFee"></span><small data-i18n="fRegNote">Per team. Rosters of up to 23 players.</small></td></tr>
-      <tr><th data-i18n="fAgent">Free agent fee</th><td><span data-fee="freeAgentFee"></span><small data-i18n="fAgentNote">Per player. We place you on a team.</small></td></tr>
+      <tr><th data-i18n="fRegUS">Team fee, US and Canada</th><td><span data-fee="teamFeeUSD"></span><small data-i18n="fRegNote">Per team. Rosters of up to 23 players.</small></td></tr>
+      <tr><th data-i18n="fRegMX">Team fee, Mexico</th><td><span data-fee="teamFeeMX"></span><small data-i18n="fRegNote">Per team. Rosters of up to 23 players.</small></td></tr>
+      <tr><th data-i18n="fAgentUS">Free agent, US and Canada</th><td><span data-fee="freeAgentFeeUSD"></span><small data-i18n="fAgentNote">Per player. We place you on a team.</small></td></tr>
+      <tr><th data-i18n="fAgentMX">Free agent, Mexico</th><td><span data-fee="freeAgentFeeMX"></span><small data-i18n="fAgentNote">Per player. We place you on a team.</small></td></tr>
       <tr><th data-i18n="fBal">Last day to register and pay</th><td><span data-i18n="fBalVal">January 15, 2027</span><small data-i18n="fBalNote">Final rosters and waivers due February 1</small></td></tr>
     </table>
     <p class="incl" data-i18n="incl">Included: at least five games, certified officials, athletic trainer on site, water and awards. Hotel and transfer packages are optional.</p>
@@ -689,8 +691,10 @@ footer .mark{font-size:1.4rem}
 <script>
 /* ===== Edit these before going live ===== */
 const CONFIG = {
-  teamFee: "$23,000 MXN",       // per team
-  freeAgentFee: "$1,100 MXN",   // per player
+  teamFeeMX: "$23,000 MXN",      // per team, Mexico
+  teamFeeUSD: "$1,300 USD",      // per team, US, Canada and other countries
+  freeAgentFeeMX: "$1,100 MXN",  // per player, Mexico
+  freeAgentFeeUSD: "$70 USD",    // per player, US, Canada and other countries
   paymentLink: "",              // optional card payment link (Stripe/PayPal) for teams
   paymentLinkFreeAgent: "",     // optional card payment link for free agents
   formEndpoint: "/api/register", // Serverless function that saves to Airtable
@@ -735,7 +739,7 @@ const T = {
     termsAgent:"I understand the player fee is non-refundable and the organizers will place me on a team.", submitAgent:"Sign up as a free agent",
     doneAgentBody:"{name}, you're on the free-agent list. Pay your player fee to lock your spot. We'll place you on a team and introduce you to your captain before February 1.",
     payAgentBtn:"Pay player fee", heroAgent:"No team? Sign up as a free agent",
-    fAgent:"Free agent fee", fAgentNote:"Per player. We place you on a team.",
+    fAgentUS:"Free agent, US and Canada", fAgentMX:"Free agent, Mexico", fAgentNote:"Per player. We place you on a team.",
     qAgent:"Can I come without a team?", aAgent:"Yes. Register as a free agent with your position and level, and we'll build balanced teams from the free-agent list. You can also ask to play with a friend who's already registered.",
     kicker:"Mexico's largest lacrosse tournament", navTournament:"Tournament", navCity:"Mexico City", navFees:"Fees", navFaq:"FAQ", navRegister:"Register",
     tile1:"Feb 13–14", tile1s:"Long weekend", tile2:"Men's & women's", tile2s:"Field lacrosse", tile3:"5+ games", tile3s:"Two 20-min halves", tile4:"Jan 15", tile4s:"Last day to register", tile5:"CDMX", tile5s:"Stay for the city",
@@ -767,8 +771,8 @@ const T = {
     wkTitle:"The weekend", wkLead:"Every team plays at least five games, each two 20-minute halves. Rosters of up to 23 players. Final schedule published February 5.",
     d1:"Fri 12", d1p:"Arrivals, check-in and welcome night.", d2:"Sat 13", d2p:"Pool play. Night out in the city.",
     d3:"Sun 14", d3p:"Playoffs and championship game.", d4:"Mon 15", d4p:"Presidents Day and Family Day. Fly home.",
-    feeTitle:"Fees and deadlines", feeLead:"Fees are in Mexican pesos. Register and pay by January 15. Your spot is confirmed once payment arrives.",
-    fReg:"Team fee", fRegNote:"Per team. Rosters of up to 23 players.",
+    feeTitle:"Fees and deadlines", feeLead:"Teams and players from Mexico pay in pesos. The US, Canada and other countries pay in US dollars. Register and pay by January 15. Your spot is confirmed once payment arrives.",
+    fRegUS:"Team fee, US and Canada", fRegMX:"Team fee, Mexico", fRegNote:"Per team. Rosters of up to 23 players.",
     fBal:"Last day to register and pay", fBalVal:"January 15, 2027", fBalNote:"Final rosters and waivers due February 1",
     feeTBA:"Announced soon",
     incl:"Included: at least five games, certified officials, athletic trainer on site, water and awards. Hotel and transfer packages are optional.",
@@ -827,7 +831,7 @@ const T = {
     termsAgent:"Entiendo que la cuota de jugador no es reembolsable y que los organizadores me asignarán a un equipo.", submitAgent:"Inscribirme como agente libre",
     doneAgentBody:"{name}, ya estás en la lista de agentes libres. Paga tu cuota de jugador para asegurar tu lugar. Te asignaremos a un equipo y te presentaremos a tu capitán antes del 1 de febrero.",
     payAgentBtn:"Pagar cuota de jugador", heroAgent:"¿Sin equipo? Inscríbete como agente libre",
-    fAgent:"Cuota de agente libre", fAgentNote:"Por jugador. Te asignamos a un equipo.",
+    fAgentUS:"Agente libre, Estados Unidos y Canadá", fAgentMX:"Agente libre, México", fAgentNote:"Por jugador. Te asignamos a un equipo.",
     qAgent:"¿Puedo ir sin equipo?", aAgent:"Sí. Inscríbete como agente libre con tu posición y nivel, y armamos equipos balanceados con la lista de agentes libres. También puedes pedir jugar con un amigo que ya esté inscrito.",
     kicker:"El torneo de lacrosse más grande de México", navTournament:"Torneo", navCity:"CDMX", navFees:"Cuotas", navFaq:"Preguntas", navRegister:"Inscríbete",
     tile1:"13–14 feb", tile1s:"Fin de semana largo", tile2:"Varonil / femenil", tile2s:"Lacrosse de campo", tile3:"5+ partidos", tile3s:"Dos tiempos de 20 min", tile4:"15 ene", tile4s:"Último día para inscribirse", tile5:"CDMX", tile5s:"Quédate por la ciudad",
@@ -859,8 +863,8 @@ const T = {
     wkTitle:"El fin de semana", wkLead:"Cada equipo juega al menos cinco partidos de dos tiempos de 20 minutos. Rosters de hasta 23 jugadores. El calendario final se publica el 5 de febrero.",
     d1:"Vie 12", d1p:"Llegadas, registro y noche de bienvenida.", d2:"Sáb 13", d2p:"Fase de grupos. Noche de fiesta en la ciudad.",
     d3:"Dom 14", d3p:"Eliminatorias y final.", d4:"Lun 15", d4p:"Presidents Day y Family Day. Regreso a casa.",
-    feeTitle:"Cuotas y fechas límite", feeLead:"Las cuotas son en pesos mexicanos. Inscríbete y paga a más tardar el 15 de enero. Tu lugar se confirma al recibir el pago.",
-    fReg:"Cuota por equipo", fRegNote:"Por equipo. Rosters de hasta 23 jugadores.",
+    feeTitle:"Cuotas y fechas límite", feeLead:"Los equipos y jugadores de México pagan en pesos. Los de Estados Unidos, Canadá y otros países pagan en dólares estadounidenses. Inscríbete y paga a más tardar el 15 de enero. Tu lugar se confirma al recibir el pago.",
+    fRegUS:"Equipo, Estados Unidos y Canadá", fRegMX:"Equipo, México", fRegNote:"Por equipo. Rosters de hasta 23 jugadores.",
     fBal:"Último día para inscribirse y pagar", fBalVal:"15 de enero de 2027", fBalNote:"Rosters finales y responsivas antes del 1 de febrero",
     feeTBA:"Próximamente",
     incl:"Incluye: al menos cinco partidos, árbitros certificados, fisioterapeuta en sede, agua y premiación. Los paquetes de hotel y traslados son opcionales.",
@@ -989,10 +993,10 @@ function renderDone(d){
   const panel = document.getElementById("panel");
   const agent = d.registrationType === "free agent";
   const body = agent ? t("doneAgentBody").replace("{name}", d.contact) : t("doneBody").replace("{team}", d.team);
-  const amount = agent ? CONFIG.freeAgentFee : CONFIG.teamFee;
   const ref = "Copa Azteca 2027 - " + (agent ? d.contact : d.team);
-  const country = (d.country || "").toLowerCase();
-  const isMX = /m[eé]xico|^mx$|cdmx/.test(country);
+  const country = (d.country || "").trim().toLowerCase();
+  const isMX = /m[eé][xj]ic|^m[eé]x\.?$|^mx$|cdmx/.test(country) && !/new mexico|nuevo m[eé]xico/.test(country);
+  const amount = agent ? (isMX ? CONFIG.freeAgentFeeMX : CONFIG.freeAgentFeeUSD) : (isMX ? CONFIG.teamFeeMX : CONFIG.teamFeeUSD);
   const isUS = /united states|^usa?$|^u\.s\.?a?\.?$|estados unidos|^eeuu$|^ee\.? ?uu\.?$|america/.test(country);
   const link = agent ? CONFIG.paymentLinkFreeAgent : CONFIG.paymentLink;
 
